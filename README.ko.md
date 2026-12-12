@@ -19,7 +19,7 @@
 | 구분 | 내용 |
 |---|---|
 | 내 담당 (강동헌 · KANG Dongheon) | Amazon All_Beauty 메타·리뷰 **전처리 파이프라인**, 결과보고서 |
-| 팀원 담당 (김병승) | Grocery 카테고리 속성 감성 벡터 생성, **Streamlit 추천 앱** (코드 공개 동의 받음) |
+| 팀원 담당 | Grocery 카테고리 속성 감성 벡터 생성, **Streamlit 추천 앱** (코드 공개 동의 받음) |
 | 데이터 | [McAuley-Lab/Amazon-Reviews-2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
 | 사용 기술 | Python, pandas, NumPy, 정규식 기반 규칙 추출 / scipy.sparse, scikit-learn, Streamlit |
 
@@ -168,5 +168,5 @@ streamlit run app_sparse_final.py
 
 | 이름 | 담당 |
 |---|---|
-| 김병승 | 추천 알고리즘, UI |
+| 팀원 | 추천 알고리즘, UI |
 | 강동헌 (KANG Dongheon) | 전처리, 보고서 |

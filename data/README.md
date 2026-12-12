@@ -36,7 +36,7 @@
 | `row_parent_asin.csv` | 행렬의 행 = 상품 ASIN | 위와 같음 |
 | `col_aspect_index.csv` | 행렬의 열 = 속성(aspect) 이름 | 위와 같음 |
 
-`product_vectors.npz`와 두 인덱스 CSV는 팀원(김병승)이 spaCy + VADER로 만든 파생 파일이다.
+`product_vectors.npz`와 두 인덱스 CSV는 팀원이 spaCy + VADER로 만든 파생 파일이다.
 생성 코드는 이 레포에 없다. 앱은 이 세 파일이 없으면 실행을 멈추고, 메타 jsonl이 없으면
 상품명과 이미지 없이 동작한다.
 
@@ -74,6 +74,6 @@
 | `row_parent_asin.csv` | 行列の行＝商品ASIN | 同上 |
 | `col_aspect_index.csv` | 行列の列＝属性（aspect）名 | 同上 |
 
-`product_vectors.npz`と2つのインデックスCSVは、チームメンバー（김병승／キム・ビョンスン）がspaCy＋VADERで作成した派生ファイルである。
+`product_vectors.npz`と2つのインデックスCSVは、チームメンバーがspaCy＋VADERで作成した派生ファイルである。
 生成コードはこのリポジトリに含まれていない。アプリはこの3ファイルがないと停止し、メタデータjsonlがない場合は
 商品名と画像なしで動作する。

@@ -19,7 +19,7 @@
 | 区分 | 内容 |
 |---|---|
 | 担当（姜東憲／カン・ドンホン） | Amazon All_Beautyのメタデータ・レビューの**前処理パイプライン**、結果報告書 |
-| チームメンバー担当（김병승） | Groceryカテゴリの属性感情ベクトル作成、**Streamlit推薦アプリ**（コード公開の同意済み） |
+| チームメンバー担当 | Groceryカテゴリの属性感情ベクトル作成、**Streamlit推薦アプリ**（コード公開の同意済み） |
 | データ | [McAuley-Lab/Amazon-Reviews-2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
 | 使用技術 | Python、pandas、NumPy、正規表現によるルールベース抽出／scipy.sparse、scikit-learn、Streamlit |
 
@@ -168,5 +168,5 @@ streamlit run app_sparse_final.py
 
 | 名前 | 担当 |
 |---|---|
-| 김병승（キム・ビョンスン） | 推薦アルゴリズム、UI |
+| チームメンバー | 推薦アルゴリズム、UI |
 | 姜東憲（カン・ドンホン） | 前処理、報告書 |
