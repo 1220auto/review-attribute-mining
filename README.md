@@ -13,7 +13,7 @@
 
 | 区分 | 内容 |
 |---|---|
-| 担当（姜東憲／カン・ドンホン） | Amazon　All_Beautyのメタデータ・レビューの**前処理パイプライン**、結果報告書 |
+| 担当（姜東憲／カン・ドンホン） | Amazon All_Beautyのメタデータ・レビューの**前処理パイプライン**、結果報告書 |
 | チームメンバー担当（김병승） | Groceryカテゴリの属性感情ベクトル作成、**Streamlit推薦アプリ**（コード公開の同意済み） |
 | データ | [McAuley-Lab/Amazon-Reviews-2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
 | 使用技術 | Python、pandas、NumPy、正規表現によるルールベース抽出／scipy.sparse、scikit-learn、Streamlit |
@@ -39,9 +39,9 @@
 
 ## 卒業プロジェクト提出版（2025-12-20）
 
-### 1.　前処理パイプライン——`preprocessing/beauty_preprocess.ipynb`
+### 1. 前処理パイプライン——`preprocessing/beauty_preprocess.ipynb`
 
-Google　Colabで作成した30セルのノートブックです。商品メタデータとレビューを整形し、推薦にそのまま使える商品単位のスコアテーブルを作ります。
+Google Colabで作成した30セルのノートブックです。商品メタデータとレビューを整形し、推薦にそのまま使える商品単位のスコアテーブルを作ります。
 
 ```
 HFから読み込み → 事前フィルタ → 型の正規化 → raw_textの統合・整形
@@ -54,22 +54,22 @@ HFから読み込み → 事前フィルタ → 型の正規化 → raw_textの�
 | 使用範囲 | メタデータ先頭15,045件／レビュー先頭12,358件（Colabのメモリ制約のため先頭から切り出し） |
 | 事前フィルタ | 15,045→11,307件（3,738件、24.8%を除去） |
 | 属性抽出 | brand、product_type、target_audience、volume_ml、scent、price_numの6属性を定義 |
-| target_audienceの改善 | hard　pass　10.6%→17.8%（1,200→2,007件） |
-| 最終出力 | `beauty_item_scoring_all.csv`　11,307行 |
+| target_audienceの改善 | hard pass 10.6%→17.8%（1,200→2,007件） |
+| 最終出力 | `beauty_item_scoring_all.csv` 11,307行 |
 
 #### 前処理の判断根拠
 
 | 判断 | 理由 | 実装 |
 |---|---|---|
 | 許可／除外キーワードによる事前フィルタ | All_Beautyにタトゥー機材や工具など、美容商品の推薦対象ではない品目が混在している（除去例：タトゥーマシン用プランジャーバー） | 許可語を1つ以上含み、かつ除外語（tattoo、cartridge、needleなど）を含まない |
-| レザーコンディショナーの文脈ルール | 「conditioner」はヘア製品と革製品ケアの両方で使われる | 「leather　conditioner」があり、hair／scalpの文脈がなければ除外**（提出版では適用されていない。下記の制約を参照）** |
-| 情報源ごとの重み | details＞feature＞title＞descriptionの順に信頼（コードコメント）。**数値は検証なしで決めた経験的な値** | details　1.00＞feature　0.85＞title　0.75＞description　0.60 |
-| 属性ごとのhard閾値 | 基本値0.80から属性ごとに手作業で調整（brandは0.85→0.80、コードコメント）。**属性ごとの値の根拠は記録なし** | brand　0.80、product_type　0.75、target_audience　0.70、scent　0.75、volume_ml　0.65、price_num　0.90 |
+| レザーコンディショナーの文脈ルール | 「conditioner」はヘア製品と革製品ケアの両方で使われる | 「leather conditioner」があり、hair／scalpの文脈がなければ除外**（提出版では適用されていない。下記の制約を参照）** |
+| 情報源ごとの重み | details＞feature＞title＞descriptionの順に信頼（コードコメント）。**数値は検証なしで決めた経験的な値** | details 1.00＞feature 0.85＞title 0.75＞description 0.60 |
+| 属性ごとのhard閾値 | 基本値0.80から属性ごとに手作業で調整（brandは0.85→0.80、コードコメント）。**属性ごとの値の根拠は記録なし** | brand 0.80、product_type 0.75、target_audience 0.70、scent 0.75、volume_ml 0.65、price_num 0.90 |
 | 合意ボーナス | 複数の情報源で同じ値が出れば信頼度が高い | 2情報源で＋0.15、3情報源以上で＋0.20（上限1.0） |
-| detailsの直接パース＋fallback | 本文のキーワードだけではtarget_audienceをほとんど拾えない | detailsのSkin　Type／Hair　Typeなどのキーを直接読む→hard　pass　10.6%→17.8% |
+| detailsの直接パース＋fallback | 本文のキーワードだけではtarget_audienceをほとんど拾えない | detailsのSkin Type／Hair Typeなどのキーを直接読む→hard pass 10.6%→17.8% |
 | レビュー指標の補正 | レビュー1〜2件の商品が平均評価の並び順を歪める | ベイズ平均（α=10、μ=4.081）、ウィルソン下限（95%、星4以上を肯定）、log1p人気度、参考になった数、データ内の相対的な新しさを0.50／0.20／0.15／0.10／0.05で加重和（**コードコメント上はデモ用の初期値**） |
 
-### 2.　推薦アプリ——`app/app_sparse_final.py`（チームメンバー作成）
+### 2. 推薦アプリ——`app/app_sparse_final.py`（チームメンバー作成）
 
 商品×属性の感情スコア疎行列を使い、コサイン類似度で推薦するStreamlitアプリです。
 
@@ -90,11 +90,11 @@ HFから読み込み → 事前フィルタ → 型の正規化 → raw_textの�
 
 - **レビューの大半が商品と結び付いていません。** メタデータとレビューをそれぞれ先頭から切り出したため、レビュー12,358件のうち残った商品に結び付いたのは1,424件です。レビューがある商品は967件（8.6%）です。出力の「review_signalカバレッジ100%」は、レビューのない商品を0で埋めた結果です。→修正済み[`554d417`](https://github.com/1220auto/review-attribute-mining/commit/554d417)
 - **6属性のうち2属性が最終CSVで空です。** brandは11,307件すべてUnknown、volume_mlは0%です。price_numは18.3%（2,072件）のみ埋まっています。→brand・volume_mlは修正済み[`33d9fb4`](https://github.com/1220auto/review-attribute-mining/commit/33d9fb4)
-- **レザーコンディショナーのルールが適用されていません。** Cell　4で`keep_mask`を再計算しましたが、`meta_df`に再適用していません。同じセルで除外語に追加した「leather」なども、除外判定が終わった後なので効果がありません。そのため「Howard　LC0008　Leather　Conditioner」（B01CUPMQZE）が最終CSVに残っています。→修正済み[`1a6e42f`](https://github.com/1220auto/review-attribute-mining/commit/1a6e42f)
+- **レザーコンディショナーのルールが適用されていません。** Cell 4で`keep_mask`を再計算しましたが、`meta_df`に再適用していません。同じセルで除外語に追加した「leather」なども、除外判定が終わった後なので効果がありません。そのため「Howard LC0008 Leather Conditioner」（B01CUPMQZE）が最終CSVに残っています。→修正済み[`1a6e42f`](https://github.com/1220auto/review-attribute-mining/commit/1a6e42f)
 - **キーワードを部分文字列で比較しています。** 除外語「vice」が「device」「service」にも一致し、許可語「oil」が「toilet」にも一致します。→修正済み[`a52d20a`](https://github.com/1220auto/review-attribute-mining/commit/a52d20a)。再実行の結果、判定が変わった商品は405件でした（下表）。
 - カテゴリ文字列が空のため、カテゴリによる許可ルールは一度も一致しませんでした（0.0%）。フィルタはテキスト一致のみで動作しました。
 - Colab専用パス（`/content/`）を使っており、セルの実行順序に依存しています。→パスは修正済み[`ac22c9b`](https://github.com/1220auto/review-attribute-mining/commit/ac22c9b)
-- 前段セルの確認を内包表記の中の`locals()`で行っているため、Python　3.13環境（現在のColab）では最初の実行で停止します。→修正済み[`13092ca`](https://github.com/1220auto/review-attribute-mining/commit/13092ca)
+- 前段セルの確認を内包表記の中の`locals()`で行っているため、Python 3.13環境（現在のColab）では最初の実行で停止します。→修正済み[`13092ca`](https://github.com/1220auto/review-attribute-mining/commit/13092ca)
 
 **推薦アプリ**
 
@@ -114,16 +114,16 @@ HFから読み込み → 事前フィルタ → 型の正規化 → raw_textの�
 - [x] レザーコンディショナーのルールが実際に適用されるよう修正（除外語の追加は選別して適用、理由はコードコメントに記載）
 - [x] キーワード一致を単語境界基準に変更し、判定が変わった商品の一覧をCSVに保存
 - [x] レビューを残った商品で先に絞り込んでから集計するよう修正
-- [x] Python　3.13で前段セルの確認が常に失敗していた問題を修正
+- [x] Python 3.13で前段セルの確認が常に失敗していた問題を修正
 - [x] brand／volume_mlが最終CSVで0%だった原因を特定して修正[`33d9fb4`](https://github.com/1220auto/review-attribute-mining/commit/33d9fb4)
 - [x] 単語境界への変更で漏れた美容品目名28語を許可語に追加[`e05152c`](https://github.com/1220auto/review-attribute-mining/commit/e05152c)
 - [x] Colabで2回再実行し、ノートブックの出力を更新[`1801f14`](https://github.com/1220auto/review-attribute-mining/commit/1801f14)→[`afae872`](https://github.com/1220auto/review-attribute-mining/commit/afae872)
 - [ ] 許可語の精度改善：2回目で復元された商品のサンプル45件中11件が境界的な商品
 - [ ] ラベル付けしたサンプルで属性ごとの精度を測り、その結果で情報源の重み・hard閾値・レビュー指標の重みを決め直す（現在の値は検証なしで決めたもの）
-- [ ] CELL　6Aのブランド辞書構築の高速化：brandが埋まった後は5分以上かかる（ブランドトークンごとに全リストを走査する構造）
+- [ ] CELL 6Aのブランド辞書構築の高速化：brandが埋まった後は5分以上かかる（ブランドトークンごとに全リストを走査する構造）
 - [ ] アプリ：一般語・非属性語のフィルタ、デバッグ出力の削除
 
-### 再実行結果：提出版との比較（2026-11-23、Colab・Python　3.13）
+### 再実行結果：提出版との比較（2026-11-23、Colab・Python 3.13）
 
 | 項目 | 提出版 | 1回目の再実行[`1801f14`](https://github.com/1220auto/review-attribute-mining/commit/1801f14) | 2回目の再実行[`afae872`](https://github.com/1220auto/review-attribute-mining/commit/afae872) |
 |---|---|---|---|
@@ -134,25 +134,25 @@ HFから読み込み → 事前フィルタ → 型の正規化 → raw_textの�
 | 残った商品に結び付いたレビュー | 1,424件 | 82,761件 | 91,631件 |
 | レビューがある商品 | 967件（8.6%） | 11,270件（100%） | 12,402件（100%） |
 | 全体の平均評価μ（ベイズ平均の事前値） | 4.081 | 3.989 | 3.989 |
-| target_audienceのhard　pass | 10.6%→17.8%（1,200→2,007件） | 11.0%→18.2%（1,241→2,051件） | 10.2%→16.9%（1,271→2,091件） |
+| target_audienceのhard pass | 10.6%→17.8%（1,200→2,007件） | 11.0%→18.2%（1,241→2,051件） | 10.2%→16.9%（1,271→2,091件） |
 | 最終CSVのbrand | 0% | 0% | **91.0%（11,282件）** |
 | 最終CSVのvolume_ml | 0% | 0% | **24.4%（3,030件）** |
 | 最終CSVのprice_num | 18.3%（2,072件） | 18.4%（2,075件） | 18.1%（2,249件） |
 
 **1回目：単語境界一致の効果と副作用**
 - 新たに残った商品には、以前は誤って除外されていた商品が含まれていました。例：商品名に「service」を含むシャンプー（除外語「vice」に一致していた）。
-- 新たに除外された215件には、**実際の美容商品も含まれていました。** 例：eau　de　toiletteの香水、マスカラ（「too　faced」）、ヘアバンド。以前は「toil**e**tte」のoil、「too　fac**ed**」のface、「**hair**band」のhairのように、単語の一部が偶然許可語に一致して残っていました。
+- 新たに除外された215件には、**実際の美容商品も含まれていました。** 例：eau de toiletteの香水、マスカラ（「too faced」）、ヘアバンド。以前は「toil**e**tte」のoil、「too fac**ed**」のface、「**hair**band」のhairのように、単語の一部が偶然許可語に一致して残っていました。
 
 **2回目：原因の修正と許可語の補強**
-- **brand**：このデータセットのメタデータには`brand`列がなく、最初から空でした。detailsの「Brand」→`store`→detailsの「Manufacturer」の順に埋めるよう変更しました（Brand　9,158／store　2,112／Manufacturer　12／なし1,120）。storeは販売店の場合があるため、信頼度を0.85に下げています。
-- **volume_ml**：CELL　8は値を作りますが、直後のCELL　8（safe）がテーブルを作り直す際、展開する属性リストにvolume_mlが入っておらず、値が失われていました。
+- **brand**：このデータセットのメタデータには`brand`列がなく、最初から空でした。detailsの「Brand」→`store`→detailsの「Manufacturer」の順に埋めるよう変更しました（Brand 9,158／store 2,112／Manufacturer 12／なし1,120）。storeは販売店の場合があるため、信頼度を0.85に下げています。
+- **volume_ml**：CELL 8は値を作りますが、直後のCELL 8（safe）がテーブルを作り直す際、展開する属性リストにvolume_mlが入っておらず、値が失われていました。
 - **許可語の補強**：1回目で新たに除外された215件の単語頻度を見て、香水・メイク・ヘアツールの品目名28語を追加しました。するとフィルタを通過する商品が1,132件増えました。商品名だけでなく説明文でも新しい語が一致したためです。増えた商品のサンプル45件中34件（76%）は、マスカラ、まつげ、アイシャドウ、香水などの明確な美容商品でした。つまり**提出版のフィルタは、許可語にメイク・香水の品目名がなかったため、美容商品を1,000件以上誤って除外していました。** 残り11件はパーティー用ティアラ・ヘッドバンド5、シェービングキット2、オーラルケア用品2、子ども用リップシール1、香水のコレクション用ボトル1で、headband・brushのような広い語が境界的な商品も拾っています。この点は残課題です。
 
 ---
 
 ## 実行方法
 
-**前処理ノートブック**：Google　Colabで開き、上のセルから順番に実行します。データはノートブックがHugging　Faceから直接取得します。
+**前処理ノートブック**：Google Colabで開き、上のセルから順番に実行します。データはノートブックがHugging Faceから直接取得します。
 
 **推薦アプリ**：入力ファイル4つを`app/`に置いて実行します。ファイルの説明は[data/README.md](data/README.md)にあります。行列ファイルはこのリポジトリでは再生成できません。
 
