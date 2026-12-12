@@ -12,7 +12,7 @@
 
 - **提出時点の状態**はタグ[`submission-2025-12`](https://github.com/1220auto/review-attribute-mining/tree/submission-2025-12)にそのまま残しています。
 - **提出後の修正**はすべて別コミットに分けています。何をなぜ直したかは、コミットのdiffと下記[提出後の改善](#提出後の改善2026-11)で確認できます。
-- 提出後の整理・修正作業は**AI（Claude）と一緒に**行いました。コミットの`Co-Authored-By: Claude`の表記がその記録です。提出版のコミット（タグ`submission-2025-12`）にはAIは関与していません。
+- 提出版の作成時も、提出後の整理・修正も、**Claude Code**を使って行いました。提出後の作業は、コミットの`Co-Authored-By: Claude`の表記がその記録です。
 
 ## 概要
 

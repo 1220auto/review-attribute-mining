@@ -12,7 +12,7 @@
 
 - **제출 당시 상태**는 태그 [`submission-2025-12`](https://github.com/1220auto/review-attribute-mining/tree/submission-2025-12)에 그대로 남아 있다.
 - **제출 이후의 수정**은 모두 별도 커밋으로 분리했다. 무엇을 왜 고쳤는지는 커밋 diff와 아래 [이후 개선](#이후-개선-2026-11) 절에서 확인할 수 있다.
-- 제출 이후의 정리·수정 작업은 **AI(Claude)와 함께** 진행했다. 커밋의 `Co-Authored-By: Claude` 표시가 그 기록이다. 제출 원본 커밋(태그 `submission-2025-12`)에는 AI가 관여하지 않았다.
+- 제출본을 만들 때도, 제출 이후의 정리·수정 작업에도 **Claude Code**를 사용했다. 제출 이후 작업은 커밋의 `Co-Authored-By: Claude` 표시가 그 기록이다.
 
 ## 한눈에 보기
 
