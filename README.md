@@ -62,11 +62,11 @@ HF에서 로드 → 사전 필터 → 타입 정규화 → raw_text 통합·정�
 |---|---|---|
 | 허용/차단 키워드 사전 필터 | All_Beauty에 문신 장비·공구처럼 뷰티 추천 대상이 아닌 품목이 섞여 있음 (제거 예: 문신 기계용 플런저 바) | 허용어 1개 이상 포함 AND 차단어(tattoo, cartridge, needle 등) 미포함 |
 | 가죽 컨디셔너 맥락 규칙 | "conditioner"가 헤어 제품과 가죽 관리 제품 양쪽에 쓰임 | "leather conditioner"가 있고 hair/scalp 맥락이 없으면 제외 **(제출본에서는 적용 안 됨, 아래 한계 참고)** |
-| 출처별 가중치 | 구조화된 필드일수록 값이 정확함 | details 1.00 > feature 0.85 > title 0.75 > description 0.60 |
-| 속성별 hard 임계값 | 속성마다 오추출 위험이 다름 | brand 0.80, product_type 0.75, target_audience 0.70, scent 0.75, volume_ml 0.65, price_num 0.90 |
+| 출처별 가중치 | details > feature > title > description 순으로 신뢰 (코드 주석). **수치는 검증 없이 정한 경험적 값** | details 1.00 > feature 0.85 > title 0.75 > description 0.60 |
+| 속성별 hard 임계값 | 기본 0.80에서 속성별로 손으로 조정 (brand는 0.85 → 0.80, 코드 주석). **속성별 값의 근거는 기록 없음** | brand 0.80, product_type 0.75, target_audience 0.70, scent 0.75, volume_ml 0.65, price_num 0.90 |
 | 합의 보너스 | 여러 출처에서 같은 값이 나오면 신뢰도가 높음 | 2개 출처 +0.15, 3개 이상 +0.20 (상한 1.0) |
 | details 직접 파싱 + fallback | 본문 키워드만으로는 target_audience를 거의 못 잡음 | details의 Skin Type / Hair Type 등 키를 직접 읽음 → hard pass 10.6% → 17.8% |
-| 리뷰 신호 보정 | 리뷰 1~2건짜리 상품이 평균 별점 정렬을 왜곡함 | 베이즈 평균(α=10, μ=4.081), 윌슨 하한(95%, 별점 4 이상을 긍정), log1p 인기도, 도움됨, 데이터 내부 상대 최신성을 0.50 / 0.20 / 0.15 / 0.10 / 0.05로 가중합 |
+| 리뷰 신호 보정 | 리뷰 1~2건짜리 상품이 평균 별점 정렬을 왜곡함 | 베이즈 평균(α=10, μ=4.081), 윌슨 하한(95%, 별점 4 이상을 긍정), log1p 인기도, 도움됨, 데이터 내부 상대 최신성을 0.50 / 0.20 / 0.15 / 0.10 / 0.05로 가중합 (**코드 주석상 데모용 기본값**) |
 
 ### 2. 추천 앱 — `app/app_sparse_final.py` (팀원 작업)
 
@@ -118,6 +118,7 @@ HF에서 로드 → 사전 필터 → 타입 정규화 → raw_text 통합·정�
 - [x] 단어 경계 변경으로 빠진 뷰티 품목명 28개를 허용어에 추가 [`e05152c`](https://github.com/1220auto/review-attribute-mining/commit/e05152c)
 - [x] Colab 재실행 2회, 노트북 출력 갱신 [`1801f14`](https://github.com/1220auto/review-attribute-mining/commit/1801f14) → [`afae872`](https://github.com/1220auto/review-attribute-mining/commit/afae872)
 - [ ] 허용어 정밀도 개선: 2차에서 복구된 상품 표본 45개 중 11개가 경계 상품
+- [ ] 라벨링한 표본으로 속성별 정밀도를 재고, 그 결과로 출처 가중치·hard 임계값·리뷰 신호 가중치를 다시 정하기 (지금 값은 검증 없이 정한 값)
 - [ ] CELL 6A 브랜드 사전 구축 속도 개선: brand가 채워진 뒤 5분 이상 걸림 (브랜드 토큰마다 전체 목록을 다시 훑는 구조)
 - [ ] 앱: 일반어·비속성어 필터, 디버그 출력 제거
 
